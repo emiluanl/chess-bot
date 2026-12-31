@@ -1,0 +1,17 @@
+# Private files that must never be published
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sqlite
+*.db
+*.log
+
+# System and editor leftovers
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
