@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%23ead9b4'/%3E%3Cpath d='M4 0h4v4H4zM0 4h4v4H0z' fill='%23a77a50'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="screens.css">
+</head>
+<body data-theme="poster">
+  <noscript><p class="no-js">You need to turn on JavaScript in your browser to play.</p></noscript>
+
+  <div id="cover" class="cover" hidden>
+    <header class="home-head">
+      <p class="home-mark">Chess<span>play and learn</span></p>
+      <div class="home-figure" id="home-figure" aria-hidden="true"></div>
+    </header>
+    <main class="home-body">
+      <button type="button" id="home-resume" class="home-resume" hidden>
+        <span class="mini" id="home-mini" aria-hidden="true"></span>
+        <span class="home-text"><b>Continue game</b><span id="home-summary"></span></span>
+      </button>
+      <section class="home-play" aria-labelledby="home-play-title">
+        <h2 id="home-play-title">Play against the bot</h2>
+        <div class="levels" id="home-levels" role="radiogroup" aria-label="Bot level"></div>
+        <div class="home-row">
+          <div class="colors" id="home-colors" role="radiogroup" aria-label="Your color">
+            <label><input type="radio" name="home-color" value="w" checked><span>White</span></label>
+            <label><input type="radio" name="home-color" value="b"><span>Black</span></label>
+            <label><input type="radio" name="home-color" value="random"><span>Random</span></label>
+          </div>
+          <select id="home-clock" aria-label="Clock" title="Clock"></select>
+          <button type="button" id="home-start" class="primary">Start game</button>
+        </div>
+        <div class="home-card" id="home-card" hidden></div>
+      </section>
+      <nav class="home-more" aria-label="More ways to play">
+        <button type="button" id="home-puzzles" class="entry entry-puzzles" hidden><span class="entry-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 20 4M17 3.5V7h3.5"/></svg></span><span class="entry-text"><b>Puzzles</b><span id="puzzles-sub"></span></span></button>
+        <button type="button" id="home-two" class="entry entry-two" hidden><span class="entry-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-4 2.5-6.5 5.5-6.5s5.5 2.5 5.500 6.500M14 14c4-1.500 7 1 7.500 5"/></svg></span><span class="entry-text"><b>Two players</b><span id="two-sub"></span></span></button>
+        <button type="button" id="home-progress" class="entry entry-half" hidden><span class="entry-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/></svg></span><span class="entry-text"><b>My progress</b><span id="progress-sub"></span></span></button>
+        <button type="button" id="home-learn" class="entry entry-half" hidden><span class="entry-drawing" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1ZM12 6v14"/></svg></span><span class="entry-text"><b>Learn</b><span id="learn-sub"></span></span></button>
+      </nav>
+      <section class="home-settings" aria-labelledby="home-settings-title">
+        <h2 id="home-settings-title">Settings</h2>
+        <div class="themes" id="home-themes" role="radiogroup" aria-label="Theme"></div>
+        <div class="home-row">
+          <div class="sets" id="home-pieces" role="radiogroup" aria-label="Pieces"></div>
+          <label class="home-tick"><input type="checkbox" id="home-notices"> Warn me before I give a piece away</label>
+          <label class="home-tick" id="home-sound-box" hidden><input type="checkbox" id="home-sound"> Sound</label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <main class="table">
+    <header class="sheet header">
+      <button type="button" id="btn-home" title="Back to the start. Your game stays saved."><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11 12 4l8 7M6.5 9.5V20h4v-5.5h3V20h4V9.5"/></svg><span>Home</span></button>
+      <h1>Chess</h1>
+      <button type="button" class="btn-sound" hidden></button>
+      <button type="button" id="btn-score" class="tally" title="Your score at this level. Press to see all of it.">
+        <span>Won<b id="m-w">0</b></span><span>Drawn<b id="m-d">0</b></span><span>Lost<b id="m-l">0</b></span>
+      </button>
+    </header>
+
+    <section class="sheet settings" aria-label="New game">
+      <label for="sel-color">Your color
+        <select id="sel-color">
+          <option value="w">White</option>
+          <option value="b">Black</option>
+          <option value="random">Random</option>
+        </select>
+      </label>
+      <label for="sel-level">Level
+        <select id="sel-level">
+          <option value="1">Easy</option>
+          <option value="1.25">Novice</option>
+          <option value="1.5">Apprentice</option>
+          <option value="1.75">Amateur</option>
+          <option value="2" selected>Medium</option>
+          <option value="2.5">Advanced</option>
+          <option value="3">Hard</option>
+        </select>
+      </label>
+      <button type="button" id="btn-new" class="primary">New game</button>
+      <label class="notices" for="chk-notices"><input type="checkbox" id="chk-notices"> Warn me before I give a piece away</label>
+    </section>
+
+    <section class="sheet score">
+      <p id="status" role="status">Setting up the board…</p>
+      <p id="opening" class="opening"></p>
+    </section>
+
+    <div class="sheet captures top" id="captures-top"></div>
+
+    <div class="frame">
+      <div id="board" role="grid" aria-label="Chess board. Move around with the arrow keys and choose with Enter."></div>
+      <div id="final" class="final" hidden>
+        <p class="final-title" id="final-title"></p>
+        <p class="final-reason" id="final-reason"></p>
+        <div id="final-achievements"></div>
+        <div class="final-advice" id="final-advice" hidden>
+          <p id="final-advice-text"></p>
+          <button type="button" id="final-level"></button>
+        </div>
+        <div class="final-buttons">
+          <button type="button" id="final-new" class="primary">Play again</button>
+          <button type="button" id="final-chart" hidden>See the chart</button>
+          <button type="button" id="final-close">See the board</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet footer">
+      <div class="captures bottom" id="captures-bottom"></div>
+      <div class="review" id="review" role="group" aria-label="Review the game">
+        <button type="button" id="btn-back" class="arrow" aria-label="See the previous move" title="See the previous move">‹</button>
+        <button type="button" id="btn-forward" class="arrow" aria-label="See the next move" title="See the next move">›</button>
+        <button type="button" id="btn-return" class="primary" aria-label="Back to the game" title="Back to the game" hidden>Back</button>
+      </div>
+    </div>
+
+    <section class="sheet scoresheet" aria-labelledby="title-scoresheet">
+      <h2 id="title-scoresheet">Scoresheet<span><i>White</i><i>Black</i></span></h2>
+      <div class="lines">
+        <ol id="list-moves" tabindex="0" aria-label="Move list"></ol>
+      </div>
+      <p class="legend">Press a move to read it. K king, Q queen, R rook, B bishop, N knight, no letter pawn; x capture, + check, # mate, O-O castling, =Q promotion.</p>
+    </section>
+
+    <nav class="sheet actions" aria-label="Game actions">
+      <div class="doubt-buttons" id="doubt-buttons" hidden>
+        <button type="button" id="doubt-change" class="primary">Change my move</button>
+        <button type="button" id="doubt-keep">Play it anyway</button>
+      </div>
+      <button type="button" id="btn-mistakes" class="primary" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg>See my mistakes</button>
+      <button type="button" id="btn-chart" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16M7 15l4-5 3 3 5-7"/></svg>See the chart</button>
+      <button type="button" id="btn-hint" title="Which piece to move; press again to see where"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6h5.4c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+      <button type="button" id="btn-undo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5 4 10l5 5M4.5 10H14a5.5 5.5 0 0 1 0 11h-3"/></svg>Undo</button>
+      <button type="button" id="btn-flip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 8A8 8 0 0 0 5 9.5M4.500 16A8 8 0 0 0 19 14.5M19.5 3v5h-5M4.500 21v-5h5"/></svg>Flip board</button>
+      <button type="button" id="btn-resign"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 21V3.500M6 4.500h12l-2.500 4 2.500 4H6"/></svg>Resign</button>
+    </nav>
+  </main>
+
+  <div id="screen-puzzles" class="screen" hidden>
+    <header class="screen-head">
+      <button type="button" id="puzzles-back">Back</button>
+      <h2>Mate puzzles</h2>
+      <span id="puzzles-count"></span>
+      <button type="button" class="btn-sound" hidden></button>
+      <button type="button" id="puzzles-continue" class="primary">Continue</button>
+    </header>
+    <div id="puzzles-list"></div>
+  </div>
+  <div id="screen-play" class="screen" hidden>
+    <header class="screen-head">
+      <button type="button" id="play-back">Back</button>
+      <h2 id="play-title"></h2>
+      <button type="button" class="btn-sound" hidden></button>
+    </header>
+    <p id="play-status" role="status"></p>
+    <div id="play-clocks"></div>
+    <div id="play-board"></div>
+    <div id="play-buttons"></div>
+    <div id="play-extra"></div>
+  </div>
+  <section id="screen-progress" class="screen" hidden></section>
+  <section id="screen-learn" class="screen" hidden></section>
+
+  <dialog id="dlg-promote" aria-labelledby="promote-title">
+    <h2 id="promote-title">Your pawn is promoted. What does it become?</h2>
+    <div class="options" id="promote-options"></div>
+    <button type="button" id="promote-cancel">Cancel</button>
+  </dialog>
+
+  <dialog id="dlg-resign" role="alertdialog" aria-labelledby="resign-title" aria-describedby="resign-text">
+    <h2 id="resign-title">Are you sure you want to resign?</h2>
+    <p id="resign-text">The game will end and the bot will win it.</p>
+    <div class="buttons">
+      <button type="button" id="resign-no" class="primary">Keep playing</button>
+      <button type="button" id="resign-yes">Yes, I resign</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-new" role="alertdialog" aria-labelledby="new-title" aria-describedby="new-text">
+    <h2 id="new-title">Start a new game?</h2>
+    <p id="new-text">Your unfinished game will be erased.</p>
+    <div class="buttons">
+      <button type="button" id="new-no" class="primary">Keep playing</button>
+      <button type="button" id="new-yes">Yes, start another</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-score" aria-labelledby="score-title">
+    <h2 id="score-title">Your score</h2>
+    <table class="marks">
+      <thead><tr><th scope="col">Level</th><th scope="col">Won</th><th scope="col">Drawn</th><th scope="col">Lost</th></tr></thead>
+      <tbody id="score-rows"></tbody>
+    </table>
+    <div class="buttons">
+      <button type="button" id="score-close" class="primary">Close</button>
+      <button type="button" id="score-zero">Reset to zero</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-zero" role="alertdialog" aria-labelledby="zero-title" aria-describedby="zero-text">
+    <h2 id="zero-title">Reset the score to zero?</h2>
+    <p id="zero-text"></p>
+    <div class="buttons">
+      <button type="button" id="zero-no" class="primary">No, keep it</button>
+      <button type="button" id="zero-yes">Yes, reset it</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-mistakes" aria-labelledby="mistakes-title">
+    <h2 id="mistakes-title">Your mistakes</h2>
+    <p id="mistakes-text" role="status"></p>
+    <progress id="mistakes-progress" max="1" value="0" aria-label="Review progress"></progress>
+    <ol id="mistakes-list"></ol>
+    <p id="mistakes-note" class="note" hidden>This is a quick automatic review: it can miss something.</p>
+    <button type="button" id="mistakes-close">Cancel</button>
+  </dialog>
+
+  <p id="announcer" class="only-reader" aria-live="polite"></p>
+
+  <script src="engine.js"></script>
+  <script src="puzzles.js"></script>
+  <script src="sounds.js"></script>
+  <script src="archive.js"></script>
+  <script src="clock.js"></script>
+  <script src="lessons.js"></script>
+  <script src="progress.js"></script>
+  <script src="learn.js"></script>
+  <script src="openings.js"></script>
+  <script src="curve.js"></script>
+  <script src="rivals.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
