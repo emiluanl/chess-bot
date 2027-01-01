@@ -276,7 +276,7 @@
     return best === null ? null : move(best);
   }
 
-  var LIST = /*LIST*/[
+  var LIST = [
     { id: 'm1-01', fen: '7r/1p2kp1p/1p2p2b/2p1B3/1P1PK1p1/r4P2/P1P3PP/R3R3 b - - 0 1', mate: 1 },
     { id: 'm1-02', fen: '3r1rk1/pq3p1p/1p3QP1/2p1p1N1/8/BP1P2P1/2n2P2/1R3KR1 w - - 0 1', mate: 1 },
     { id: 'm1-03', fen: '7r/p2k2pp/p2b1n2/P4K2/8/8/1PP4P/RNBr3R b - - 0 1', mate: 1 },
@@ -321,7 +321,7 @@
 
   var api = { list: LIST, probe: probe, defend: defend };
   if (typeof module !== 'undefined' && module.exports) {
-    /* Only for the tools that search and check puzzles in node. */
+    /* Exported so the puzzles can be checked from Node. */
     api.inner = {
       load: function (f) { load(f); high = 0; }, legalList: legalList, perform: perform,
       undo: undo, inCheck: inCheck, hasLegal: hasLegal, hasMate: hasMate,
