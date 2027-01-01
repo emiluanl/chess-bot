@@ -129,7 +129,7 @@
           place();
           board.mark([a, z], 'learn-mark');
           board.arrows([[a, z]]);
-          say('Follow the arrow: move from ' + a + ' a ' + z + '.', 'help');
+          say('Follow the arrow: move from ' + a + ' to ' + z + '.', 'help');
         }));
       }
       var advance = makeButton(last ? 'Finish' : 'Next', function () {

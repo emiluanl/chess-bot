@@ -1462,7 +1462,7 @@ function createEngine() {
    * Novice (1.25), Apprentice (1.5) and Amateur (1.75): they look at each of
    * their moves and a few beyond. What changes between them is in this table:
    *   deep     moves they look at after their own (0: only piece exchanges)
-   *   lapse    probability of missing the opponent's reply on that turn
+   *   blunder  probability of missing the opponent's reply on that turn
    *   noise    how much they misjudge, in centipawns
    *   another  probability of preferring the second or third best
    * None of them picks as second or third a move much worse than the best.
@@ -1519,7 +1519,7 @@ function createEngine() {
 
     if (status().over) return null;
     prepareSearch();
-    /* Only at Advanced and Hard: the lower ones search as always. */
+    /* Only at Advanced and Hard: the lower levels search without it. */
     usesExchange = level >= 2.5;
     /* Pruning of quiet moves, only at Hard. */
     isHard = level === 3;
